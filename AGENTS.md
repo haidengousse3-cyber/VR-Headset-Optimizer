@@ -1,5 +1,5 @@
 # Codex instructions
 
-Read `PROJECT_RULES.md` before working on this repository and follow its hardware limits, shared contract, and folder ownership rules.
+Read `PROJECT_RULES.md` before working on this repository and follow its hardware limits, shared contract, and project structure.
 
-Codex owns `com.questoptimizer.core.*`. Keep changes within that package and never modify files outside it unless explicitly asked by the project collaborators. Claude Code owns `com.questoptimizer.ui.*` and `com.questoptimizer.data.*`. Neither agent may edit `com.questoptimizer.contract.*` without mutual agreement first. Coordinate any changes to shared project files as specified in `PROJECT_RULES.md`.
+Codex is responsible for developing the entire application, including core services, UI, data storage, contracts, build configuration, and resources. Keep each component in its appropriate package, preserve existing user work, and verify integrated changes according to `PROJECT_RULES.md`.

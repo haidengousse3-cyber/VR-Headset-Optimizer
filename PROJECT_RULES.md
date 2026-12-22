@@ -25,24 +25,24 @@ The project uses conservative, initial profile limits. Width and height are inde
 - Treat these ceilings as bounds, not recommended defaults or guarantees of stable performance. Avoid assuming that maximum resolution, refresh rate, and CPU/GPU levels can run together. Use conservative per-game profiles and verify sustained performance and thermal behavior on-device.
 - Preserve the actual device defaults for reset. Keep ADB operations limited to the local headset, and never log pairing codes or private keys.
 
-## Folder ownership
+## Project structure
 
 All Kotlin/Java packages are under `app/src/main/java/com/questoptimizer/`.
 
-| Package | Owner | Responsibilities |
-| --- | --- | --- |
-| `com.questoptimizer.core.*` | Codex | ADB pairing, localhost ADB shell runner, foreground app watcher, hardware detection, engine implementations and background services |
-| `com.questoptimizer.ui.*` | Claude Code | Jetpack Compose UI and activity |
-| `com.questoptimizer.data.*` | Claude Code | Installed app scanner and Room/JSON profile storage |
-| `com.questoptimizer.contract.*` | Shared | `OptimizerEngine`, `GameProfile`, `QuestModel` and other cross-team interfaces |
+| Package | Responsibilities |
+| --- | --- |
+| `com.questoptimizer.core.*` | ADB pairing, localhost ADB shell runner, foreground app watcher, hardware detection, engine implementations and background services |
+| `com.questoptimizer.ui.*` | Jetpack Compose UI and activity |
+| `com.questoptimizer.data.*` | Installed app scanner and Room/JSON profile storage |
+| `com.questoptimizer.contract.*` | `OptimizerEngine`, `GameProfile`, `QuestModel` and other interfaces between components |
 
-- Edit only your assigned packages unless the project collaborators explicitly request an exception. Shared contract edits require mutual agreement before editing.
-- Coordinate changes to Gradle, the manifest, resources, and other shared project files with both collaborators to prevent conflicts. Edit these files only when explicitly asked.
-- UI and storage consume the shared contract. Production ADB implementation details stay in the core package. Use `FakeOptimizerEngine` through `OptimizerEngine` while the real engine is being developed.
-- Check the current Git status and preserve the other collaborator's changes, including uncommitted work. Stage only files within the agreed task scope.
+- Codex can develop across the entire project, including all packages, Gradle, the manifest, resources, and project documentation.
+- Keep production ADB implementation details in the core package. UI and storage consume the shared contract. Use `FakeOptimizerEngine` through `OptimizerEngine` for development and previews.
+- When changing contracts or stored profile formats, update the affected callers and preserve compatibility with existing profiles.
+- Check the current Git status, preserve existing user changes, and stage only files within the requested task scope.
 
 ## Local build
 
 Use JDK 17, Android SDK Platform 35, and Android SDK Build Tools 34.0.0. The application targets API 34 and requires API 32 or newer. Open the root project in Android Studio or run `./gradlew :app:assembleDebug` (`.\gradlew.bat :app:assembleDebug` on Windows).
 
-Wireless pairing and shell transport are scaffolded with [LibADB Android](https://github.com/MuntashirAkon/libadb-android) and the Conscrypt TLS provider. The mock engine simulates operations without accessing the ADB daemon.
+The real wireless ADB engine uses [LibADB Android](https://github.com/MuntashirAkon/libadb-android) and the Conscrypt TLS provider. The mock engine simulates operations without accessing the ADB daemon.
